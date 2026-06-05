@@ -169,6 +169,23 @@ See `.env.example` for the full list:
 
 Do not commit `.env.local`.
 
+## Supabase Schema
+
+The initial MVP schema lives in:
+
+```text
+supabase/schema.sql
+```
+
+Run it from the Supabase SQL editor to create:
+
+- `shops`
+- `products`
+- `orders`
+- indexes
+- `updated_at` triggers
+- Row Level Security policies
+
 ## Current Status
 
 - Landing page implemented with Shoppa branding.
