@@ -1,0 +1,119 @@
+﻿@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800;900&family=Syne:wght@700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --font-sans: "DM Sans";
+  --font-display: "Syne";
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: #0a0a0a;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+body.menu-open {
+  overflow: hidden;
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-[min(1200px,calc(100%-48px))];
+  }
+
+  .button {
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg border border-transparent px-5 text-sm font-extrabold transition hover:-translate-y-0.5 focus-visible:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
+  }
+
+  .button-primary {
+    @apply bg-primary text-white hover:bg-primary-hover;
+  }
+
+  .button-ghost {
+    @apply border-white/40 bg-white/5 text-white hover:border-white hover:text-white;
+  }
+
+  .button-secondary {
+    @apply border-dark bg-white text-dark;
+  }
+
+  .button-dark {
+    @apply bg-dark text-white;
+  }
+
+  .section-dark {
+    background:
+      radial-gradient(circle at 20% 15%, rgba(255, 45, 120, 0.12), transparent 28%),
+      linear-gradient(135deg, #0a0a0a, #111111);
+  }
+
+  .badge {
+    @apply inline-flex min-h-9 w-fit items-center rounded-full border border-primary-border bg-primary-light px-4 text-sm font-black text-primary;
+  }
+
+  .reveal {
+    @apply translate-y-5 opacity-0 transition duration-500 ease-out;
+  }
+
+  .reveal.visible {
+    @apply translate-y-0 opacity-100;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: perspective(1100px) rotateY(-8deg) rotateX(4deg) translateY(0);
+  }
+
+  50% {
+    transform: perspective(1100px) rotateY(-5deg) rotateX(3deg) translateY(-10px);
+  }
+}
+
+@media (max-width: 640px) {
+  .container-page {
+    width: min(100% - 32px, 1200px);
+  }
+}
+

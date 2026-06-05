@@ -1,0 +1,10 @@
+export { CtaSection } from "./cta-section";
+export { DashboardPreview } from "./dashboard-preview";
+export { FeaturesSection } from "./features-section";
+export { Hero } from "./hero";
+export { HomePage } from "./home-page";
+export { PricingSection } from "./pricing-section";
+export { SectionHeading } from "./section-heading";
+export { TemplatesSection } from "./templates-section";
+export { Testimonials } from "./testimonials";
+export * from "./sections";
